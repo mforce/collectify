@@ -14,7 +14,7 @@ RUN npm install --no-audit --no-fund
 COPY src/client/ ./
 RUN npm run build
 
-FROM mcr.microsoft.com/dotnet/sdk:10.0@sha256:de4fe90a98845d75910b9769662465c84de1a934665c431279d1382b2bddc02b AS server-build
+FROM mcr.microsoft.com/dotnet/sdk:11.0@sha256:df45bb838cf806ad4436aac1bf2246187824dd6b87c7c6d08b35238a33a57112 AS server-build
 WORKDIR /server
 # Stamped into the published assembly; /api/health reads the informational
 # version. Both default to 0.0.0 for a local build. CI passes version.txt's
@@ -39,7 +39,7 @@ RUN dotnet publish Collectify.Api/Collectify.Api.csproj -c Release -o /app/publi
     /p:InformationalVersion=${INFORMATIONAL_VERSION} \
     /p:IncludeSourceRevisionInInformationalVersion=false
 
-FROM mcr.microsoft.com/dotnet/aspnet:10.0@sha256:de0ee358cdd672f7017a003bed21e9ac9ed48a27c922a59b18175b6e82fa7fee AS runtime
+FROM mcr.microsoft.com/dotnet/aspnet:11.0@sha256:529e320c926237e4e65460db697c580d8f83c0c573bb340e6846a7e8d46cb8bf AS runtime
 WORKDIR /app
 # curl isn't in the base image; install it so HEALTHCHECK below can use
 # it. Pulls in ~14 transitive deps for ~6 MiB of overhead, in exchange
